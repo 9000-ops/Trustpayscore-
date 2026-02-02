@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>TrustPay DZ - تقليل الرتور COD</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-color: #1e40af;
+      --primary-dark: #1e3a8a;
+      --secondary-color: #06b6d4;
+      --success-color: #10b981;
+      --warning-color: #f59e0b;
+      --danger-color: #ef4444;
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #6b7280;
+      --border-color: #e5e7eb;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+      --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, var(--bg-primary), #e2e8f0);
+      color: var(--text-primary);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .animate-delay-1 { transition-delay: 0.1s; }
+    .animate-delay-2 { transition-delay: 0.2s; }
+    .animate-delay-3 { transition-delay: 0.3s; }
+    .animate-delay-4 { transition-delay: 0.4s; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.4rem;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-cta {
+      padding: 0.6rem 1.6rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 3rem;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero-title span {
+      color: var(--success-color);
+    }
+
+    .hero-subtitle {
+      max-width: 640px;
+      margin: 0 auto 2rem;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+
+    .btn-primary {
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--success-color), #059669);
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-primary svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .btn-outline {
+      padding: 0.8rem 1.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 1.1rem;
+      padding: 1.4rem 1rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--primary-dark);
+    }
+
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Section titles */
+    .section {
+      padding: 3.5rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* Problem section */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .problem-card {
+      background: #fff;
+      border-radius: 1.1rem;
+      padding: 1.6rem 1.3rem;
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--danger-color);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .problem-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .problem-icon {
+      width: 48px;
+      height: 48px;
+      background: #fef2f2;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .problem-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--danger-color);
+    }
+
+    .problem-title {
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .problem-text {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* How it works section */
+    .how-it-works-section {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      position: relative;
+    }
+
+    .step-card {
+      background: #fff;
+      border-radius: 1.2rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .step-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .step-number {
+      position: absolute;
+      top: -15px;
+      right: 50%;
+      transform: translateX(50%);
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .step-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.5rem auto 1rem;
+    }
+
+    .step-icon svg {
+      width: 32px;
+      height: 32px;
+      color: var(--primary-color);
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .step-description {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* Pricing */
+    .pricing-section {
+      background: #f1f5f9;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .pricing-card {
+      background: #fff;
+      border-radius: 1.2rem;
+      padding: 2.2rem 1.4rem;
+      box-shadow: var(--shadow-md);
+      border: 2px solid transparent;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pricing-card.popular {
+      border-color: var(--success-color);
+    }
+
+    .plan-badge {
+      display: inline-block;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      background: #ecfdf5;
+      color: #16a34a;
+    }
+
+    .plan-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-price {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 0.1rem;
+    }
+
+    .plan-period {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.2rem;
+    }
+
+    .plan-feature-list {
+      list-style: none;
+      text-align: right;
+      margin-bottom: 1.5rem;
+    }
+
+    .plan-feature-list li {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.4rem;
+    }
+
+    .plan-feature-list li:last-child {
+      border-bottom: none;
+    }
+
+    .plan-feature-list svg {
+      width: 16px;
+      height: 16px;
+      color: var(--success-color);
+      flex-shrink: 0;
+    }
+
+    .plan-cta {
+      display: inline-block;
+      margin-top: 0.4rem;
+      padding: 0.7rem 1.6rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      background: var(--primary-color);
+      color: #fff;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .plan-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pricing-card.popular .plan-cta {
+      background: linear-gradient(135deg, var(--success-color), #059669);
+    }
+
+    /* Form */
+    .form-section {
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+      color: #fff;
+    }
+
+    .form-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 1.3rem;
+      padding: 2.2rem 1.6rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .form-title {
+      text-align: center;
+      font-size: 1.7rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .form-subtitle {
+      text-align: center;
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-bottom: 1.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      border-radius: 0.9rem;
+      border: none;
+      padding: 0.75rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      background: rgba(248, 250, 252, 0.95);
+      transition: box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.3);
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.85rem;
+      opacity: 0.85;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .form-note svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .submit-btn {
+      margin-top: 0.6rem;
+      width: 100%;
+      border-radius: 0.9rem;
+      border: none;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, var(--success-color), #0ea5e9);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .submit-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Success Message */
+    .success-message {
+      display: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-radius: 1rem;
+      padding: 2rem;
+      text-align: center;
+      animation: fadeInScale 0.5s ease-out;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    .success-icon svg {
+      width: 32px;
+      height: 32px;
+      color: #fff;
+    }
+
+    .success-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .success-text {
+      opacity: 0.95;
+      font-size: 0.95rem;
+    }
+
+    .form-content {
+      transition: opacity 0.3s;
+    }
+
+    .form-content.hidden {
+      display: none;
+    }
+
+    /* Footer */
+    .footer {
+      background: #0f172a;
+      color: rgba(148, 163, 184, 0.9);
+      padding: 1.7rem 0;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-cta {
+        display: none;
+      }
+
+      .steps-grid {
+        gap: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero -->
+  <header class="header">
+    <div class="container">
+      <div class="nav">
+        <div class="logo">TrustPay</div>
+        <a href="#form" class="nav-cta">ابدأ التجريب المجاني</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-title">
+          قلّل  <span>الرتور</span> في متجرك بنسبة 60–70%
+        </h1>
+        <p class="hero-subtitle">
+          منصة ذكية تقيّم كل طلب قبل الشحن، تكشف الطلبات الوهمية والغير جدية،
+          وتساعدك على رفع نسبة الطلبات المؤكدة بدون إيقاف الدفع عند الاستلام.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#form">
+            <button type="button" class="btn-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9.315 7.584C12.195 3.883 16.695 1.5 21.75 1.5a.75.75 0 01.75.75c0 5.056-2.383 9.555-6.084 12.436A6.75 6.75 0 019.75 22.5a.75.75 0 01-.75-.75v-4.131A15.838 15.838 0 016.382 15H2.25a.75.75 0 01-.75-.75 6.75 6.75 0 017.815-6.666zM15 6.75a2.25 2.25 0 100 4.5 2.25 2.25 0 000-4.5z"/>
+                <path d="M5.26 17.242a.75.75 0 10-.897-1.203 5.243 5.243 0 00-2.05 5.022.75.75 0 00.625.627 5.243 5.243 0 005.022-2.051.75.75 0 10-1.202-.897 3.744 3.744 0 01-3.008 1.51c0-1.23.592-2.323 1.51-3.008z"/>
+              </svg>
+              ابدأ التجريب المجاني الآن
+            </button>
+          </a>
+          <a href="#pricing">
+            <button type="button" class="btn-outline">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M5.25 2.25a3 3 0 00-3 3v4.318a3 3 0 00.879 2.121l9.58 9.581c.92.92 2.39.92 3.31 0l4.909-4.909a2.34 2.34 0 000-3.31l-9.58-9.58a3 3 0 00-2.122-.879H5.25zM6.375 7.5a1.125 1.125 0 100-2.25 1.125 1.125 0 000 2.25z" clip-rule="evenodd"/>
+              </svg>
+              شاهد الباقات والأسعار
+            </button>
+          </a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card animate-on-scroll">
+            <div class="stat-number">60–70%</div>
+            <div class="stat-label">تقليل متوقّع في RTO</div>
+          </div>
+          <div class="stat-card animate-on-scroll animate-delay-1">
+            <div class="stat-number">87,500 دج</div>
+            <div class="stat-label">متوسط توفير شهري لكل تاجر</div>
+          </div>
+          <div class="stat-card animate-on-scroll animate-delay-2">
+            <div class="stat-number">30 يوم</div>
+            <div class="stat-label">تجريب مجاني بدون التزام</div>
+          </div>
+          <div class="stat-card animate-on-scroll animate-delay-3">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">تحتفظ بحقك في الإلغاء في أي وقت</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">هل تعاني من هذه المشاكل؟</h2>
+        <p class="section-subtitle animate-on-scroll">
+          لو كنت تبيع بنظام الدفع عند الاستلام، فالأغلب أنك تخسر جزء كبير من
+          ربحك بسبب الرتور.
+        </p>
+
+        <div class="problem-grid">
+          <div class="problem-card animate-on-scroll">
+            <div class="problem-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3.375 4.5C2.339 4.5 1.5 5.34 1.5 6.375V13.5h12V6.375c0-1.036-.84-1.875-1.875-1.875h-8.25zM13.5 15h-12v2.625c0 1.035.84 1.875 1.875 1.875h.375a3 3 0 116 0h3a.75.75 0 00.75-.75V15z"/>
+                <path d="M8.25 19.5a1.5 1.5 0 10-3 0 1.5 1.5 0 003 0zM15.75 6.75a.75.75 0 00-.75.75v11.25c0 .087.015.17.042.248a3 3 0 015.958.464c.853-.175 1.522-.935 1.464-1.883a18.659 18.659 0 00-3.732-10.104 1.837 1.837 0 00-1.47-.725H15.75z"/>
+                <path d="M19.5 19.5a1.5 1.5 0 10-3 0 1.5 1.5 0 003 0z"/>
+              </svg>
+            </div>
+            <div class="problem-title">طلبات ترجع بدون سبب واضح</div>
+            <p class="problem-text">
+              الزبون يطلب، لا يرد على المندوب، أو يرفض الاستلام. أنت تدفع
+              تكلفة الشحن والرجوع من جيبك.
+            </p>
+          </div>
+          <div class="problem-card animate-on-scroll animate-delay-1">
+            <div class="problem-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zM12.75 6a.75.75 0 00-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 000-1.5h-3.75V6z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <div class="problem-title">تدفق نقدي متأخر وفوضى في المتابعة</div>
+            <p class="problem-text">
+              تنتظر أسابيع لتحصيل أموالك من شركات التوصيل، وسط جداول وExcel
+              مرهق.
+            </p>
+          </div>
+          <div class="problem-card animate-on-scroll animate-delay-2">
+            <div class="problem-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M2.25 13.5a8.25 8.25 0 018.25-8.25.75.75 0 01.75.75v6.75H18a.75.75 0 01.75.75 8.25 8.25 0 01-16.5 0z" clip-rule="evenodd"/>
+                <path fill-rule="evenodd" d="M12.75 3a.75.75 0 01.75-.75 8.25 8.25 0 018.25 8.25.75.75 0 01-.75.75h-7.5a.75.75 0 01-.75-.75V3z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <div class="problem-title">هامش ربح ضعيف رغم المبيعات العالية</div>
+            <p class="problem-text">
+              نسبة الرتور العالية تلتهم هامش الربح وتمنعك من التوسع بثقة.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section how-it-works-section">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">كيف يعمل TrustPay؟</h2>
+        <p class="section-subtitle animate-on-scroll">
+          4 خطوات بسيطة لتقليل الرتور وزيادة أرباحك
+        </p>
+
+        <div class="steps-grid">
+          <div class="step-card animate-on-scroll">
+            <div class="step-number">1</div>
+            <div class="step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zM12.75 9a.75.75 0 00-1.5 0v2.25H9a.75.75 0 000 1.5h2.25V15a.75.75 0 001.5 0v-2.25H15a.75.75 0 000-1.5h-2.25V9z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <h3 class="step-title">اربط متجرك</h3>
+            <p class="step-description">
+              قم بربط متجرك الإلكتروني مع منصة TrustPay خلال دقائق عبر API سهل التكامل
+            </p>
+          </div>
+
+          <div class="step-card animate-on-scroll animate-delay-1">
+            <div class="step-number">2</div>
+            <div class="step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .75a8.25 8.25 0 00-4.135 15.39c.686.398 1.115 1.008 1.134 1.623a.75.75 0 00.577.706c.352.083.71.148 1.074.195.323.041.6-.218.6-.544v-4.661a6.714 6.714 0 01-.937-.171.75.75 0 11.374-1.453 5.261 5.261 0 002.626 0 .75.75 0 11.374 1.452 6.712 6.712 0 01-.937.172v4.66c0 .327.277.586.6.545.364-.047.722-.112 1.074-.195a.75.75 0 00.577-.706c.02-.615.448-1.225 1.134-1.623A8.25 8.25 0 0012 .75z"/>
+                <path fill-rule="evenodd" d="M9.013 19.9a.75.75 0 01.877-.597 11.319 11.319 0 004.22 0 .75.75 0 11.28 1.473 12.819 12.819 0 01-4.78 0 .75.75 0 01-.597-.876zM9.754 22.344a.75.75 0 01.824-.668 13.682 13.682 0 002.844 0 .75.75 0 11.156 1.492 15.156 15.156 0 01-3.156 0 .75.75 0 01-.668-.824z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <h3 class="step-title">تحليل ذكي</h3>
+            <p class="step-description">
+              نظامنا يحلل كل طلب جديد ويقيّم مستوى المخاطرة بناءً على بيانات متعددة
+            </p>
+          </div>
+
+          <div class="step-card animate-on-scroll animate-delay-2">
+            <div class="step-number">3</div>
+            <div class="step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0112 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 013.498 1.307 4.491 4.491 0 011.307 3.497A4.49 4.49 0 0121.75 12a4.49 4.49 0 01-1.549 3.397 4.491 4.491 0 01-1.307 3.497 4.491 4.491 0 01-3.497 1.307A4.49 4.49 0 0112 21.75a4.49 4.49 0 01-3.397-1.549 4.49 4.49 0 01-3.498-1.306 4.491 4.491 0 01-1.307-3.498A4.49 4.49 0 012.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 011.307-3.497 4.49 4.49 0 013.497-1.307zm7.007 6.387a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <h3 class="step-title">تأكيد آلي</h3>
+            <p class="step-description">
+              رسائل WhatsApp آلية للتأكيد على الطلبات المشكوك فيها قبل الشحن
+            </p>
+          </div>
+
+          <div class="step-card animate-on-scroll animate-delay-3">
+            <div class="step-number">4</div>
+            <div class="step-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M12 2.25a.75.75 0 01.75.75v.756a49.106 49.106 0 019.152 1 .75.75 0 01-.152 1.485h-1.918l2.474 10.124a.75.75 0 01-.375.84A6.723 6.723 0 0118.75 18a6.723 6.723 0 01-3.181-.795.75.75 0 01-.375-.84l2.474-10.124H12.75v13.28c1.293.076 2.534.343 3.697.776a.75.75 0 01-.262 1.453h-8.37a.75.75 0 01-.262-1.453c1.162-.433 2.404-.7 3.697-.776V6.24H6.332l2.474 10.124a.75.75 0 01-.375.84A6.723 6.723 0 015.25 18a6.723 6.723 0 01-3.181-.795.75.75 0 01-.375-.84L4.168 6.241H2.25a.75.75 0 01-.152-1.485 49.105 49.105 0 019.152-1V3a.75.75 0 01.75-.75zm4.878 13.543l1.872-7.662 1.872 7.662h-3.744zm-9.756 0L5.25 8.131l-1.872 7.662h3.744z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <h3 class="step-title">وفّر أموالك</h3>
+            <p class="step-description">
+              شاهد انخفاض نسبة الرتور وزيادة أرباحك من خلال تقارير مفصلة
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section pricing-section">
+      <div class="container">
+        <h2 class="section-title animate-on-scroll">الباقات والأسعار</h2>
+        <p class="section-subtitle animate-on-scroll">
+          اختر الباقة المناسبة لحجم متجرك. يمكنك الترقية أو الإلغاء في أي وقت.
+        </p>
+
+        <div class="pricing-grid">
+          <!-- Starter -->
+          <div class="pricing-card animate-on-scroll">
+            <div class="plan-badge">مناسب للمتاجر الصغيرة</div>
+            <div class="plan-name">Starter</div>
+            <div class="plan-price">2,500 دج</div>
+            <div class="plan-period">شهريًا</div>
+            <ul class="plan-feature-list">
+              <li>
+                <span>200 طلب / شهر</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </li>
+              <li>
+                <span>تقييم مخاطر أساسي للطلبات</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </li>
+              <li>
+                <span>تقرير شهري مبسط</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </li>
+              <li>
+                <span>لوحة تحكم أساسية</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </li>
+              <li>
+                <span>دعم عبر البريد / WhatsApp</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </li>
+            </ul>
+            <a href="#form"><button class="plan-cta">ابدأ بـ Starter</button></a>
+          </div>
+
+          <!-- Growth -->
+          <div class="pricing-card popular animate-on-scroll animate-delay-1">
+            <div class="plan-badge">الأكثر اختيارًا</div>
+            <div class="plan-name">Growth</div>
+            <div class="plan-price">4,900 دج</div>
+            <div class="plan-period">شهريًا</div>
+            <ul class="plan-feature-list">
+              <li>
+                <span>حتى 500 طلب / شهر</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </li>
+              <li>
+                <span>Risk scoring متقدّم</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </li>
+              <li>
+                <span>رسائل WhatsApp آلية للتأكيد</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </li>
+              <li>
+                <span>لوحة تحكم  متقدمة+ تقارير أسبوعية</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </li>
+              <li>
+                <span>تكامل API مع متجرك</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </li>
+            </ul>
+            <a href="#form"><button class="plan-cta">اختر Growth</button></a>
+          </div>
+
+          <!-- Enterprise -->
+          <div class="pricing-card animate-on-scroll animate-delay-2">
+            <div class="plan-badge">للمتاجر الكبيرة</div>
+            <div class="plan-name">Enterprise</div>
+            <div class="plan-price">مخصص</div>
+            <div class="plan-period">حسب حجم الطلبات</div>
+            <ul class="plan-feature-list">
+              <li>
+                <span>عدد غير محدود من الطلبات</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </li>
+              <li>
+                <span>ذكاء اصطناعي مخصص</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </li>
+              <li>
+                <span>نماذج مخاطر مخصصة + تحليلات متقدمة</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </li>
+              <li>
+                <span>تكامل مع شركات التوصيل</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </li>
+              <li>
+                <span>تقارير يومية + دعم أولوية</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </li>
+            </ul>
+            <a href="#form"><button class="plan-cta">تواصل معنا</button></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form -->
+    <section id="form" class="section form-section">
+      <div class="container">
+        <div class="form-wrapper animate-on-scroll">
+          <!-- Success Message -->
+          <div class="success-message" id="successMessage">
+            <div class="success-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <h3 class="success-title">تم استلام طلبك بنجاح!</h3>
+            <p class="success-text">سنتواصل معك خلال 24 ساعة لربط متجرك بمنصة TrustPay.</p>
+          </div>
+
+          <!-- Form Content -->
+          <div class="form-content" id="formContent">
+            <h2 class="form-title">ابدأ التجريب المجاني الآن</h2>
+            <p class="form-subtitle">
+              املأ البيانات التالية، وسنتواصل معك خلال 24 ساعة لربط متجرك بمنصة TrustPay.
+            </p>
+
+            <form action="#" method="post" onsubmit="handleSubmit(event)">
+              <div class="form-group">
+                <label for="store_name">اسم المتجر</label>
+                <input id="store_name" name="store_name" type="text" required placeholder="مثال: Boutique Nora" />
+              </div>
+
+              <div class="form-group">
+                <label for="owner_name">اسم صاحب المتجر</label>
+                <input id="owner_name" name="owner_name" type="text" required placeholder="الاسم واللقب" />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">رقم الهاتف (WhatsApp)</label>
+                <input id="phone" name="phone" type="tel" required placeholder="05XX XX XX XX" />
+              </div>
+
+              <div class="form-group">
+                <label for="email">البريد الإلكتروني</label>
+                <input id="email" name="email" type="email" required placeholder="you@store.dz" />
+              </div>
+
+              <div class="form-group">
+                <label for="monthly_orders">متوسط عدد الطلبات شهريًا</label>
+                <select id="monthly_orders" name="monthly_orders" required>
+                  <option value="">اختر...</option>
+                  <option value="50-100">50–100 طلب</option>
+                  <option value="100-300">100–300 طلب</option>
+                  <option value="300-500">300–500 طلب</option>
+                  <option value="500+">أكثر من 500 طلب</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="current_rto">نسبة الرتور الحالية (تقريبية)</label>
+                <select id="current_rto" name="current_rto" required>
+                  <option value="">اختر...</option>
+                  <option value="10-20%">10–20%</option>
+                  <option value="20-30%">20–30%</option>
+                  <option value="30-40%">30–40%</option>
+                  <option value="40+%">أكثر من 40%</option>
+                </select>
+              </div>
+
+              <button type="submit" class="submit-btn" id="submitBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z"/>
+                </svg>
+                إرسال الطلب
+              </button>
+
+              <div class="form-note">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 00-5.25 5.25v3a3 3 0 00-3 3v6.75a3 3 0 003 3h10.5a3 3 0 003-3v-6.75a3 3 0 00-3-3v-3c0-2.9-2.35-5.25-5.25-5.25zm3.75 8.25v-3a3.75 3.75 0 10-7.5 0v3h7.5z" clip-rule="evenodd"/>
+                </svg>
+                <span>بياناتك تستخدم فقط للتواصل معك بخصوص المنصة. لا نشاركها مع أي طرف ثالث.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>© 2026 TrustPay</div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll Animation Observer
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Form Submit Handler
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const formContent = document.getElementById('formContent');
+      const successMessage = document.getElementById('successMessage');
+      const originalBtnText = btn.innerHTML;
+
+      btn.disabled = true;
+      btn.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="animation: spin 1s linear infinite;">
+          <path fill-rule="evenodd" d="M4.755 10.059a7.5 7.5 0 0112.548-3.364l1.903 1.903h-3.183a.75.75 0 100 1.5h4.992a.75.75 0 00.75-.75V4.356a.75.75 0 00-1.5 0v3.18l-1.9-1.9A9 9 0 003.306 9.67a.75.75 0 101.45.388zm15.408 3.352a.75.75 0 00-.919.53 7.5 7.5 0 01-12.548 3.364l-1.902-1.903h3.183a.75.75 0 000-1.5H2.984a.75.75 0 00-.75.75v4.992a.75.75 0 001.5 0v-3.18l1.9 1.9a9 9 0 0015.059-4.035.75.75 0 00-.53-.918z" clip-rule="evenodd"/>
+        </svg>
+        جاري الإرسال...
+      `;
+
+      // Simulate API call
+      setTimeout(function () {
+        formContent.classList.add('hidden');
+        successMessage.classList.add('show');
+        btn.disabled = false;
+        btn.innerHTML = originalBtnText;
+      }, 1500);
+    }
+  </script>
+
+  <style>
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</body>
+</html>
